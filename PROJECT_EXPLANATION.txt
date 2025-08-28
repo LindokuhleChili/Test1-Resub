@@ -1,0 +1,42 @@
+
+This project contains two implementations:
+1. React.js Web Application (react-store folder)
+2. React Native Mobile Application (react-native-store folder)
+
+REACT.JS WEB APPLICATION
+
+Component Hierarchy & Data Flow:
+App (Root): Holds main product state, fetches all products, manages routing
+ProductList: Receives products array as props, renders grid of ProductCard components
+ProductCard: Receives individual product as prop, handles navigation to detail view
+ProductDetail: Manages its own state for individual product data, fetches from API
+
+State Management:
+App component uses useState to store products array
+ProductDetail uses useState for individual product and useEffect for API calls
+Data flows down from App → ProductList → ProductCard via props
+ProductDetail fetches its own data based on route parameters
+
+REACT NATIVE MOBILE APPLICATION
+
+Navigation Structure:
+Stack Navigator setup using @react-navigation/stack
+Two screens registered: HomeScreen (product list), DetailScreen (product details)
+Navigation container wraps the entire app
+Stack.Navigator with initialRouteName="Home"
+Screen options for custom titles
+
+RUNNING THE PROJECTS
+
+React.js Web App
+1. cd react-store
+2. npm install
+3. npm start
+4. Open localhost
+
+React Native App
+1. cd react-native-store
+2. npm install
+3. npm start
+4. Scan QR code with Expo Go app
+
